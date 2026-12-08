@@ -1,0 +1,6 @@
+{
+  "name": "Nadia & Arga — Undangan Pernikahan Digital",
+  "description": "Undangan pernikahan digital mobile bergaya editorial elegan untuk Nadia & Arga, dilengkapi peta lokasi interaktif Google Maps, RSVP otomatis terhubung Google Sheets (Apps Script), dan buku ucapan tamu.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
