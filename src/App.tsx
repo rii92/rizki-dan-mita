@@ -60,8 +60,18 @@ function computeCountdown(targetIso: string): CountdownParts {
 function getGuestNameFromUrl(): string {
   if (typeof window === 'undefined') return 'Tamu Undangan';
   const params = new URLSearchParams(window.location.search);
-  const raw = params.get('to') || params.get('tamu') || '';
-  const cleaned = raw.trim().slice(0, 60);
+  const raw =
+    params.get('to') ||
+    params.get('tamu') ||
+    params.get('kepada') ||
+    params.get('nama') ||
+    '';
+  const cleaned = raw
+    .replace(/\+/g, ' ')
+    .replace(/_/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 80);
   return cleaned || 'Tamu Undangan';
 }
 
