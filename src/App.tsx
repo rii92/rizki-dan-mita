@@ -36,7 +36,7 @@ import {
   TiltCard3D,
 } from './components/MotionPrimitives';
 import { CoverCurtain } from './components/CoverCurtain';
-import { VenueMapSection, type ResolvedVenue } from './components/VenueMapSection';
+import { VenueMapSection } from './components/VenueMapSection';
 import { RsvpSection } from './components/RsvpSection';
 import { GiftSheet } from './components/GiftSheet';
 import { MobileBottomNav, type NavSectionId } from './components/MobileBottomNav';
@@ -123,11 +123,7 @@ export default function App() {
   // Gift drawer, gallery lightbox & Turut Mengundang tab state
   const [giftSheetOpen, setGiftSheetOpen] = useState(false);
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
-  const [resolvedVenue, setResolvedVenue] = useState<ResolvedVenue | null>(null);
   const [turutTab, setTurutTab] = useState<'wanita' | 'pria'>('wanita');
-
-  // Google Maps Platform demo key quota notice state
-  const [mapsQuotaReached, setMapsQuotaReached] = useState(false);
 
   // Page scroll progress hairline
   const { scrollYProgress: pageProgress } = useScroll();
@@ -145,13 +141,6 @@ export default function App() {
   });
   const heroImageY = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
   const heroScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
-
-  // Listen for Google Maps Platform quota events
-  useEffect(() => {
-    const handleQuota = () => setMapsQuotaReached(true);
-    window.addEventListener('gmp-quota-exceeded', handleQuota);
-    return () => window.removeEventListener('gmp-quota-exceeded', handleQuota);
-  }, []);
 
   // Countdown tick
   useEffect(() => {
@@ -234,24 +223,6 @@ export default function App() {
             style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
             className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] h-[2px] bg-[#C6A86E] z-40 pointer-events-none"
           />
-        )}
-
-        {/* Required Google Maps Platform Demo Quota Banner (Section 8 Case A) */}
-        {mapsQuotaReached && (
-          <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs text-center sticky top-0 z-50 shadow-sm">
-            <span>
-              Google Maps Platform quota reached. If you are the app owner, visit{' '}
-              <a
-                href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline font-semibold text-amber-950 hover:text-amber-800"
-              >
-                maps developer site
-              </a>{' '}
-              for instructions to update your account.
-            </span>
-          </div>
         )}
 
         {/* 3D Editorial Curtain Cover */}
@@ -360,12 +331,7 @@ export default function App() {
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.98 }}
-                onClick={() =>
-                  downloadWeddingCalendarIcs(
-                    resolvedVenue?.displayName,
-                    resolvedVenue?.formattedAddress
-                  )
-                }
+                onClick={() => downloadWeddingCalendarIcs()}
                 className="mt-4 w-full min-h-[46px] px-4 py-3 rounded-xl bg-[#FAF9F6]/10 hover:bg-[#FAF9F6]/16 border border-white/12 text-xs font-medium text-[#FAF9F6] flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <CalendarPlus className="w-4 h-4 text-[#C6A86E]" />
@@ -559,8 +525,8 @@ export default function App() {
             </div>
           </section>
 
-          {/* 4. RANGKAIAN ACARA & PETA LOKASI INTERAKTIF GOOGLE MAPS */}
-          <VenueMapSection onVenueChange={setResolvedVenue} />
+          {/* 4. RANGKAIAN ACARA & PETA LOKASI GOOGLE MAPS EMBED */}
+          <VenueMapSection />
 
           {/* 5. RSVP OTOMATIS & BUKU UCAPAN (GOOGLE APPS SCRIPT / SHEETS) */}
           <RsvpSection

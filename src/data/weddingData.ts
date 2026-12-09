@@ -27,6 +27,7 @@ export interface WeddingEventItem {
 
 export const WEDDING_IMAGES = WEDDING_CONFIG.images;
 export const COUPLE = WEDDING_CONFIG.couple;
+export const WEDDING_MAP = WEDDING_CONFIG.map;
 export const WEDDING_EVENTS: WeddingEventItem[] = [...WEDDING_CONFIG.events];
 export const LOVE_STORY: StoryChapter[] = [...WEDDING_CONFIG.story];
 export const GIFT_ACCOUNTS = WEDDING_CONFIG.giftAccounts;

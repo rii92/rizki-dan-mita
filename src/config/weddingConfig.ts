@@ -78,7 +78,20 @@ export const WEDDING_CONFIG = {
   },
 
   /**
-   * 5. RANGKAIAN ACARA & PENCARIAN LOKASI GOOGLE MAPS
+   * 5. PETA LOKASI GOOGLE MAPS EMBED (TANPA API KEY)
+   * Cukup ganti `embedUrl` dengan link `src` dari fitur Bagikan -> Sematkan Peta di Google Maps.
+   */
+  map: {
+    venueName: 'Gedung Pancasila',
+    venueAddress: 'Jl. Letjend S. Parman, Delta Pawan – Ketapang, Kalimantan Barat',
+    embedUrl:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3987.766781913887!2d109.97556457397728!3d-1.8374668364747804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e05185c3dff60d5%3A0x224a938d719caf80!2sGedung%20Pancasila!5e0!3m2!1sen!2sid!4v1796786448852!5m2!1sen!2sid',
+    directionsUrl:
+      'https://www.google.com/maps/dir/?api=1&destination=-1.8374668364747804,109.97556457397728',
+  },
+
+  /**
+   * 6. RANGKAIAN ACARA
    */
   events: [
     {
