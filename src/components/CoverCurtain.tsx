@@ -11,9 +11,8 @@ interface CoverCurtainProps {
 }
 
 /**
- * 3D Dual-Silk Gate & Wax-Seal Unfold Cover Curtain.
- * On tap, the wax-seal crest unlocks in 3D rotation while upper and lower
- * silk doors part with perspective depth to reveal the 3D wedding stage beneath.
+ * Non-photo editorial emerald velvet & gold-foil botanical arch invitation cover.
+ * All typography and the wax-seal monogram rest inside the quiet dark emerald arch.
  */
 export function CoverCurtain({ guestName, onOpen }: CoverCurtainProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -43,87 +42,66 @@ export function CoverCurtain({ guestName, onOpen }: CoverCurtainProps) {
           prefersReducedMotion
             ? { opacity: 0 }
             : {
-                scale: 1.06,
-                rotateX: 12,
+                scale: 1.05,
+                rotateX: 10,
                 y: '-100%',
                 transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] },
               }
         }
         style={{ transformOrigin: '50% 0%', transformStyle: 'preserve-3d' }}
-        className="relative w-full max-w-[430px] min-h-dvh h-full overflow-hidden flex flex-col justify-between bg-[#16221D] will-change-transform"
+        className="relative w-full max-w-[430px] min-h-dvh h-full overflow-hidden flex flex-col justify-between bg-[#0E2419] will-change-transform"
       >
-        {/* Full-bleed editorial portrait with gentle Ken Burns drift */}
+        {/* Bespoke Non-Photo Emerald Velvet & Gold-Foil Botanical Arch Cover */}
         <motion.div
-          initial={{ scale: 1.09 }}
-          animate={prefersReducedMotion ? { scale: 1 } : { scale: [1.06, 1, 1.03] }}
-          transition={{ duration: 16, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
+          initial={{ scale: 1.04 }}
+          animate={prefersReducedMotion ? { scale: 1 } : { scale: [1.03, 1, 1.02] }}
+          transition={{ duration: 18, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
           className="absolute inset-0 will-change-transform"
         >
           <EditorialImage
             src={WEDDING_IMAGES.cover}
-            alt="Potret prewedding Mitasari dan Muhammad Rizki"
+            alt="Sampul undangan pernikahan botani beludru hijau zamrud dan emas"
             loading="eager"
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0F1714]/65 via-[#0F1714]/20 to-[#0F1714]/94" />
+          {/* Subtle interior depth vignette keeping typography razor-sharp inside the emerald arch */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A1A12]/25 via-[#0A1A12]/20 to-[#0A1A12]/72" />
         </motion.div>
 
         {/* Subtle drifting jasmine petals */}
         <AmbientPetals tone="light" />
 
-        {/* Delicate 3D inset architectural frame that expands when unlocking */}
+        {/* Top Crest & Subtitle nestled inside the upper emerald arch */}
         <motion.div
-          aria-hidden="true"
-          initial={{ opacity: 0, scale: 0.96 }}
+          initial={{ opacity: 0, y: -12 }}
           animate={
             unlocking
-              ? { opacity: 0, scale: 1.05 }
-              : { opacity: 1, scale: 1 }
-          }
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-none absolute inset-4 rounded-2xl border border-[#C6A86E]/30 z-10"
-        />
-
-        {/* Top Crest & Subtitle */}
-        <motion.div
-          initial={{ opacity: 0, y: -14 }}
-          animate={
-            unlocking
-              ? { opacity: 0, y: -24, rotateY: 180 }
+              ? { opacity: 0, y: -22, rotateY: 180 }
               : { opacity: 1, y: 0, rotateY: 0 }
           }
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 pt-11 px-6 flex flex-col items-center text-center"
+          className="relative z-10 pt-[18dvh] px-10 flex flex-col items-center text-center"
         >
           <MonogramCrest light />
-          <p className="mt-4 text-xs tracking-[0.2em] text-[#FAF9F6]/85 font-medium">
+          <p className="mt-4 text-xs tracking-[0.22em] text-[#E6CFA0] font-medium">
             The Wedding Of
           </p>
-        </motion.div>
-
-        {/* Bottom Focal Anchor: Couple Names + Guest Salutation + 3D Shimmer CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={unlocking ? { opacity: 0, y: 36 } : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 px-8 pb-11 pt-16 text-center text-[#FAF9F6]"
-        >
           <motion.h1
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="font-editorial text-[46px] leading-[1.04] font-normal tracking-tight text-[#FAF9F6]"
+            transition={{ duration: 0.75, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="font-editorial text-[48px] leading-[1.04] mt-3 font-normal tracking-tight text-[#FAF9F6]"
           >
-            {COUPLE.brideShort}{' '}
+            {COUPLE.groomShort}{' '}
             <span className="italic text-[#C6A86E] font-normal">&amp;</span>{' '}
-            {COUPLE.groomShort}
+            {COUPLE.brideShort}
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.65, delay: 0.42 }}
-            className="mt-2.5 text-sm tracking-[0.16em] text-[#FAF9F6]/85 tabular-nums"
+            transition={{ duration: 0.65, delay: 0.38 }}
+            className="mt-3 text-sm tracking-[0.18em] text-[#FAF9F6]/88 tabular-nums"
           >
             {COUPLE.weddingDateCompact}
           </motion.p>
@@ -131,27 +109,35 @@ export function CoverCurtain({ guestName, onOpen }: CoverCurtainProps) {
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.65, delay: 0.46 }}
-            className="mt-1 text-xs text-[#C6A86E] tracking-wide"
+            transition={{ duration: 0.65, delay: 0.44 }}
+            className="mt-1.5 text-xs text-[#C6A86E] tracking-wide"
           >
             {COUPLE.venueShort}
           </motion.p>
+        </motion.div>
 
+        {/* Bottom Focal Anchor inside lower emerald arch: Guest Salutation + Open CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={unlocking ? { opacity: 0, y: 32 } : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="relative z-10 px-11 pb-12 pt-6 text-center text-[#FAF9F6]"
+        >
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 0.65, delay: 0.48, ease: [0.16, 1, 0.3, 1] }}
-            className="my-5 h-px w-16 bg-[#C6A86E]/55 mx-auto"
+            className="mb-5 h-px w-16 bg-[#C6A86E]/55 mx-auto"
           />
 
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.54 }}
-            className="space-y-1 mb-7"
+            className="space-y-1 mb-6"
           >
             <p className="text-xs text-[#FAF9F6]/75">Kepada Yth. Bapak/Ibu/Saudara/i</p>
-            <p className="font-editorial text-2xl text-[#FAF9F6] tracking-wide">
+            <p className="font-editorial text-2xl text-[#FAF9F6] tracking-wide leading-snug">
               {guestName}
             </p>
           </motion.div>
@@ -161,7 +147,7 @@ export function CoverCurtain({ guestName, onOpen }: CoverCurtainProps) {
             onClick={handleOpenClick}
             whileHover={{ y: -2, scale: 1.01 }}
             whileTap={{ scale: 0.96 }}
-            className="relative overflow-hidden w-full min-h-[50px] px-6 py-3.5 rounded-xl bg-[#FAF9F6] text-[#16221D] font-medium text-sm tracking-wide flex items-center justify-center gap-2.5 shadow-xl shadow-black/30 hover:bg-[#F2F0EB] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A86E]"
+            className="relative overflow-hidden w-full min-h-[50px] px-6 py-3.5 rounded-xl bg-[#FAF9F6] text-[#16221D] font-medium text-sm tracking-wide flex items-center justify-center gap-2.5 shadow-xl shadow-black/35 hover:bg-[#F2F0EB] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A86E]"
           >
             {!prefersReducedMotion && (
               <motion.span

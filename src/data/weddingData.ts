@@ -33,26 +33,15 @@ export const LOVE_STORY: StoryChapter[] = [...WEDDING_CONFIG.story];
 export const GIFT_ACCOUNTS = WEDDING_CONFIG.giftAccounts;
 export const TURUT_MENGUNDANG = WEDDING_CONFIG.turutMengundang;
 
+/**
+ * Album khusus menampilkan 1 foto pilihan mempelai (seragam merah Damkar & batik PGRI).
+ */
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'g-1',
-    src: WEDDING_IMAGES.momentThree,
-    alt: 'Potret studio Mitasari dalam batik PGRI dan Muhammad Rizki dalam seragam dinas pemadam kebakaran',
-    caption: 'Dua pengabdian yang berpadu dalam satu ikatan',
-    aspect: 'landscape',
-  },
-  {
-    id: 'g-2',
-    src: WEDDING_IMAGES.momentTwo,
-    alt: 'Potret Mitasari dan Muhammad Rizki berbusana dinas biru dan batik KORPRI',
-    caption: 'Seirama melangkah menuju hari bahagia',
-    aspect: 'portrait',
-  },
-  {
-    id: 'g-3',
-    src: WEDDING_IMAGES.momentOne,
-    alt: 'Potret penuh Mitasari dan Muhammad Rizki berdiri berdampingan di studio',
-    caption: 'Mita & Rizki · 23 Januari 2027',
+    src: WEDDING_IMAGES.redStudio,
+    alt: 'Potret studio Muhammad Rizki dalam seragam dinas pemadam kebakaran merah dan Mitasari dalam batik PGRI',
+    caption: 'Rizki & Mita · Dua Pengabdian dalam Satu Ikatan',
     aspect: 'portrait',
   },
 ];
@@ -65,12 +54,12 @@ export function downloadWeddingCalendarIcs(venueName?: string, venueAddress?: st
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//MitaRizkiWedding//ID',
+    'PRODID:-//RizkiMitaWedding//ID',
     'BEGIN:VEVENT',
     'DTSTART:20270123T020000Z',
     'DTEND:20270123T130000Z',
-    `SUMMARY:Pernikahan ${COUPLE.brideShort} & ${COUPLE.groomShort}`,
-    `DESCRIPTION:Akad Nikah (09.00 WIB s/d Selesai) & Resepsi (16.00 s/d 20.00 WIB) ${COUPLE.brideFull} & ${COUPLE.groomFull}.`,
+    `SUMMARY:Pernikahan ${COUPLE.groomShort} & ${COUPLE.brideShort}`,
+    `DESCRIPTION:Akad Nikah (09.00 WIB s/d Selesai) & Resepsi (16.00 s/d 20.00 WIB) ${COUPLE.groomFull} & ${COUPLE.brideFull}.`,
     `LOCATION:${locationText.replace(/,/g, '\\,')}`,
     'END:VEVENT',
     'END:VCALENDAR',
@@ -80,7 +69,7 @@ export function downloadWeddingCalendarIcs(venueName?: string, venueAddress?: st
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `Pernikahan-${COUPLE.brideShort}-${COUPLE.groomShort}.ics`;
+  link.download = `Pernikahan-${COUPLE.groomShort}-${COUPLE.brideShort}.ics`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

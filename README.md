@@ -1,57 +1,36 @@
-# Undangan Pernikahan Digital — Mita & Rizki
+# Undangan Pernikahan Digital — Rizki & Mita
 
 Undangan pernikahan digital khusus mobile dengan animasi 3D, peta lokasi Google Maps embed (tanpa API key), dan RSVP otomatis berbasis Google Sheets (Google Apps Script).
 
 ---
 
-## Panduan Hosting Gratis di GitHub Pages (Tanpa API Key Google Maps)
+## Panduan Hosting Gratis di GitHub Pages
 
-Repository ini sudah dilengkapi konfigurasi Vite subpath dan workflow otomatis (`.github/workflows/deploy.yml`) agar langsung berjalan di GitHub Pages tanpa perlu API key Google Cloud/Maps.
+### 1. Musik Latar Sudah Terpasang
 
-### 1. Siapkan Konfigurasi Sebelum Push
+Lagu latar MP3 sudah terpasang di `public/assets/aistudio/onlynightime_0b14f054.mp3` dan otomatis diputar saat tamu menekan **Buka Undangan**. Untuk mengganti lagu di kemudian hari, cukup ubah properti `music.url` di `src/config/weddingConfig.ts`.
 
-Buka file `src/config/weddingConfig.ts`, lalu sesuaikan:
+### 2. Hubungkan RSVP Google Sheets (Google Apps Script)
 
-1. **Database RSVP (Google Apps Script)**:
-   - Buka Google Sheets baru → menu **Ekstensi → Apps Script**.
-   - Salin seluruh isi file `google-apps-script/Code.gs` ke editor Apps Script.
-   - Klik **Terapkan (Deploy) → Deployment baru → Aplikasi web**:
-     - *Jalankan sebagai*: **Saya (Me)**
-     - *Yang memiliki akses*: **Siapa saja (Anyone)**
-   - Salin URL Web App berakhiran `/exec`, lalu tempelkan ke `appsScriptApiUrl` di `src/config/weddingConfig.ts` (atau simpan sebagai GitHub Secret `VITE_APPS_SCRIPT_API_URL` jika tidak ingin ditulis di kode).
-2. **Musik Latar MP3 (Opsional)**:
-   - Letakkan file audio di `public/audio/wedding-music.mp3`.
-   - Isi `music.url: 'audio/wedding-music.mp3'` di `src/config/weddingConfig.ts`.
-   - Jika dikosongkan, undangan otomatis memutar instrumen harpa bawaan.
-3. **Nomor Rekening & Peta Lokasi**:
-   - Ubah nomor rekening pada `giftAccounts` di `src/config/weddingConfig.ts`.
-   - Peta **Gedung Pancasila** sudah memakai Google Maps Embed biasa (`map.embedUrl`), sehingga langsung tampil gratis tanpa API key.
+1. Buka Google Sheets baru → menu **Ekstensi → Apps Script**.
+2. Salin seluruh isi file `google-apps-script/Code.gs` ke editor Apps Script.
+3. Klik **Terapkan (Deploy) → Deployment baru → Aplikasi web** (*Jalankan sebagai*: **Saya**, *Yang memiliki akses*: **Siapa saja**).
+4. Salin URL `/exec` lalu tempelkan ke `appsScriptApiUrl` di `src/config/weddingConfig.ts` (atau simpan sebagai GitHub Secret `VITE_APPS_SCRIPT_API_URL`).
 
-### 2. Upload / Push Repository ke GitHub
-
-Buat repository baru di GitHub (misalnya `undangan-mita-rizki`, set ke **Public** agar GitHub Pages gratis), lalu jalankan di terminal folder proyek:
+### 3. Push ke GitHub & Aktifkan GitHub Pages
 
 ```bash
-git init
 git add .
-git commit -m "Deploy undangan pernikahan Mita & Rizki"
-git branch -M main
-git remote add origin https://github.com/USERNAME_ANDA/undangan-mita-rizki.git
-git push -u origin main
+git commit -m "Update undangan Rizki & Mita"
+git push origin main
 ```
 
-### 3. Aktifkan GitHub Pages
+Di repository GitHub → **Settings → Pages → Source: GitHub Actions**, lalu tunggu workflow **Deploy Undangan ke GitHub Pages** berwarna hijau.
 
-1. Buka tab **Settings → Pages** di repository GitHub Anda.
-2. Pada bagian **Build and deployment → Source**, pilih **GitHub Actions**.
-3. Buka tab **Actions** → pilih workflow **Deploy Undangan ke GitHub Pages** → klik **Run workflow** (selanjutnya setiap `git push` ke branch `main` akan otomatis ter-deploy).
-4. Tunggu sekitar 1–2 menit hingga status hijau, lalu buka undangan di:
-   `https://USERNAME_ANDA.github.io/undangan-mita-rizki/`
+### 4. Kirim Link dengan Nama Tamu
 
-### 4. Cara Mengirim Link Personal ke Tamu
-
-Tambahkan parameter `?to=Nama+Tamu` di akhir URL agar nama tamu otomatis tampil di sampul undangan dan terisi di formulir RSVP:
+Tambahkan `?to=Nama+Tamu` di akhir URL:
 
 ```text
-https://USERNAME_ANDA.github.io/undangan-mita-rizki/?to=Bapak+Ahmad+dan+Keluarga
+https://rii92.github.io/rizki-dan-mita/?to=Bapak+Ahmad+dan+Keluarga
 ```

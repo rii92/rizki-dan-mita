@@ -24,45 +24,44 @@ export const WEDDING_CONFIG = {
 
   /**
    * 2. ASET MUSIK LATAR
-   * Letakkan file MP3 Anda di folder `/public/audio/wedding-music.mp3` lalu isi
-   * `url: 'audio/wedding-music.mp3'` (atau '/audio/wedding-music.mp3').
-   * Jika dikosongkan (''), undangan akan otomatis memutar instrumen harpa ambient bawaan.
+   * File MP3 sudah terpasang langsung di `/public/assets/aistudio/onlynightime_0b14f054.mp3`
+   * dan otomatis menyesuaikan path root `/` maupun subpath GitHub Pages `/<nama-repo>/`.
    */
   music: {
-    url: '', // <-- Contoh: 'audio/wedding-music.mp3'
-    volume: 0.45,
+    url: '/assets/aistudio/onlynightime_0b14f054.mp3',
+    sourceReference: 'https://vt.tiktok.com/ZSG1W2Mby/',
+    volume: 0.52,
     loop: true,
-    title: 'Instrumen Pernikahan',
+    title: 'I Wanna Be Yours — Rizki & Mita',
   },
 
   /**
-   * 3. ASET GAMBAR & FOTO PRE-WEDDING (Mita & Rizki — Teroptimasi WebP)
-   * Seluruh foto ringan (.webp) tersimpan di `/public/images/`.
+   * 3. ASET GAMBAR & COVER UNDANGAN (Rizki & Mita — Teroptimasi WebP)
+   * - cover: Cover editorial non-foto (beludru hijau zamrud & motif melati emas)
+   * - redStudio: Satu-satunya foto album (baju merah Damkar & batik PGRI)
    * Otomatis menyesuaikan path root `/` maupun subpath GitHub Pages `/<nama-repo>/`.
    */
   images: {
-    cover: `${ASSET_BASE}images/cover-studio.webp`,
+    cover: `${ASSET_BASE}images/invitation-cover.webp`,
     hero: `${ASSET_BASE}images/hero-studio.webp`,
     coupleStudio: `${ASSET_BASE}images/couple-studio.webp`,
-    momentOne: `${ASSET_BASE}images/hero-studio.webp`,
-    momentTwo: `${ASSET_BASE}images/couple-studio.webp`,
-    momentThree: `${ASSET_BASE}images/cover-studio.webp`,
+    redStudio: `${ASSET_BASE}images/cover-studio.webp`,
   },
 
   /**
-   * 4. DATA MEMPELAI & TANGGAL ACARA
+   * 4. DATA MEMPELAI & TANGGAL ACARA (URUTAN: RIZKI & MITA)
    */
   couple: {
-    brideShort: 'Mita',
-    brideFull: 'Mitasari, S.Pd.,Gr.',
-    brideParents: 'Putri Pertama dari Bapak Espandi & Ibu Hamimah',
-    brideOrigin: 'Delta Pawan · Ketapang',
     groomShort: 'Rizki',
     groomFull: 'Muhammad Rizki',
     groomParents: 'Putra Kedua dari Bapak Sabran & Ibu Maryati',
     groomOrigin: 'Delta Pawan · Ketapang',
-    monogramLeft: 'M',
-    monogramRight: 'R',
+    brideShort: 'Mita',
+    brideFull: 'Mitasari, S.Pd.,Gr.',
+    brideParents: 'Putri Pertama dari Bapak Espandi & Ibu Hamimah',
+    brideOrigin: 'Delta Pawan · Ketapang',
+    monogramLeft: 'R',
+    monogramRight: 'M',
     weddingDateIso: '2027-01-23T09:00:00+07:00',
     weddingDateDisplay: 'Sabtu, 23 Januari 2027',
     weddingDateCompact: '23 · 01 · 2027',
@@ -117,9 +116,17 @@ export const WEDDING_CONFIG = {
   ],
 
   /**
-   * 6. TURUT MENGUNDANG (SESUAI KARTU UNDANGAN RESMI)
+   * 7. TURUT MENGUNDANG (SESUAI KARTU UNDANGAN RESMI)
    */
   turutMengundang: {
+    pria: [
+      'H. Busran Nasri',
+      'H. Murzani Nasri/Istri',
+      'H. Hermansyah/Istri',
+      'Iin Solinar, SE/Istri',
+      'H. Salimannur/Istri',
+      'Drs. Sudarto/Istri',
+    ],
     wanita: [
       'Jamnan/Istri',
       'Usmansah/Istri',
@@ -136,18 +143,10 @@ export const WEDDING_CONFIG = {
       'Ali Mina/Istri',
       'Borhaman/Istri',
     ],
-    pria: [
-      'H. Busran Nasri',
-      'H. Murzani Nasri/Istri',
-      'H. Hermansyah/Istri',
-      'Iin Solinar, SE/Istri',
-      'H. Salimannur/Istri',
-      'Drs. Sudarto/Istri',
-    ],
   },
 
   /**
-   * 7. KISAH PERJALANAN CINTA
+   * 8. KISAH PERJALANAN CINTA
    */
   story: [
     {
@@ -168,20 +167,20 @@ export const WEDDING_CONFIG = {
   ],
 
   /**
-   * 8. REKENING TANDA KASIH (Sesuaikan nomor rekening asli sebelum deploy)
+   * 9. REKENING TANDA KASIH RESMI
    */
   giftAccounts: [
     {
-      id: 'bri',
-      bank: 'Bank BRI',
-      accountNumber: '0247 0104 8821 503',
-      accountHolder: 'Mitasari',
+      id: 'bank-kalbar-rizki',
+      bank: 'Bank Kalbar',
+      accountNumber: '7021341163',
+      accountHolder: 'Muhammad Rizki',
     },
     {
-      id: 'bank-kalbar',
-      bank: 'Bank Kalbar',
-      accountNumber: '6025 1192 48',
-      accountHolder: 'Muhammad Rizki',
+      id: 'bank-mandiri-mita',
+      bank: 'Bank Mandiri',
+      accountNumber: '1460024714102',
+      accountHolder: 'Mitasari',
     },
   ],
 } as const;

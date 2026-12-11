@@ -455,7 +455,7 @@ export function RsvpSection({ initialGuestName, onRsvpSuccess }: RsvpSectionProp
           <div className="py-10 px-4 text-center rounded-2xl bg-white border border-[#16221D]/10">
             <p className="text-sm font-medium text-[#16221D]">Belum ada ucapan pada kategori ini</p>
             <p className="text-xs text-[#58615C] mt-1">
-              Jadilah yang pertama menuliskan doa restu untuk {COUPLE.brideShort} &amp; {COUPLE.groomShort}.
+              Jadilah yang pertama menuliskan doa restu untuk {COUPLE.groomShort} &amp; {COUPLE.brideShort}.
             </p>
           </div>
         ) : (

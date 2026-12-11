@@ -20,18 +20,18 @@ export interface RsvpPayload {
   ucapan: string;
 }
 
-const STORAGE_LOCAL_RSVPS_KEY = 'wedding_local_rsvps_mita_rizki_v1';
+const STORAGE_LOCAL_RSVPS_KEY = 'wedding_local_rsvps_rizki_mita_v1';
 
 const DEFAULT_LOCAL_ENTRIES: RsvpEntry[] = [
   {
     id: 'demo-1',
     createdAt: new Date(Date.now() - 1000 * 60 * 48).toISOString(),
-    nama: 'Rekan Guru & Sahabat',
+    nama: 'Rekan Dinas Ketapang',
     kehadiran: 'hadir',
     jumlahTamu: 2,
     sesi: 'Akad & Resepsi',
     ucapan:
-      'Barakallahu lakuma untuk Mita dan Rizki. Semoga menjadi keluarga yang sakinah, mawaddah, warahmah serta selalu dalam lindungan Allah SWT.',
+      'Barakallahu lakuma untuk Rizki dan Mita. Semoga menjadi keluarga yang sakinah, mawaddah, warahmah serta selalu dalam lindungan Allah SWT.',
   },
   {
     id: 'demo-2',
@@ -41,17 +41,17 @@ const DEFAULT_LOCAL_ENTRIES: RsvpEntry[] = [
     jumlahTamu: 2,
     sesi: 'Resepsi',
     ucapan:
-      'Selamat menempuh hidup baru untuk Mitasari & Muhammad Rizki. Insya Allah hadir di Gedung Pancasila untuk memberikan doa restu.',
+      'Selamat menempuh hidup baru untuk Muhammad Rizki & Mitasari. Insya Allah hadir di Gedung Pancasila untuk memberikan doa restu.',
   },
   {
     id: 'demo-3',
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 19).toISOString(),
-    nama: 'Rekan Dinas Ketapang',
+    nama: 'Rekan Guru & Sahabat',
     kehadiran: 'hadir',
     jumlahTamu: 1,
     sesi: 'Resepsi',
     ucapan:
-      'Selamat berbahagia Mita & Rizki! Semoga selalu rukun, harmonis, dan penuh keberkahan hingga akhir hayat.',
+      'Selamat berbahagia Rizki & Mita! Semoga selalu rukun, harmonis, dan penuh keberkahan hingga akhir hayat.',
   },
 ];
 

@@ -133,7 +133,7 @@ export default function App() {
   // Gift drawer, gallery lightbox & Turut Mengundang tab state
   const [giftSheetOpen, setGiftSheetOpen] = useState(false);
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
-  const [turutTab, setTurutTab] = useState<'wanita' | 'pria'>('wanita');
+  const [turutTab, setTurutTab] = useState<'pria' | 'wanita'>('pria');
 
   // Page scroll progress hairline
   const { scrollYProgress: pageProgress } = useScroll();
@@ -273,7 +273,7 @@ export default function App() {
               >
                 <EditorialImage
                   src={WEDDING_IMAGES.hero}
-                  alt="Potret mempelai Mitasari dan Muhammad Rizki"
+                  alt="Potret mempelai Muhammad Rizki dan Mitasari"
                   loading="eager"
                   className="w-full h-full object-cover object-top"
                 />
@@ -290,9 +290,9 @@ export default function App() {
                   The Wedding Of
                 </p>
                 <h1 className="font-editorial text-[48px] leading-[1.03] mt-2 font-normal">
-                  {COUPLE.brideShort}{' '}
+                  {COUPLE.groomShort}{' '}
                   <span className="italic text-[#C6A86E]">&amp;</span>{' '}
-                  {COUPLE.groomShort}
+                  {COUPLE.brideShort}
                 </h1>
                 <p className="mt-3 text-sm text-[#FAF9F6]/90 tracking-wide">
                   {COUPLE.weddingDateDisplay}
@@ -375,7 +375,7 @@ export default function App() {
                 {COUPLE.greeting}
               </p>
               <h2 className="font-editorial text-4xl text-[#16221D] mt-2 leading-tight">
-                {COUPLE.brideShort} &amp; {COUPLE.groomShort}
+                {COUPLE.groomShort} &amp; {COUPLE.brideShort}
               </h2>
               <BotanicalDivider />
               <p className="text-xs text-[#58615C] leading-[1.8] max-w-[34ch] mx-auto">
@@ -395,7 +395,7 @@ export default function App() {
                     <div className="w-full h-full rounded-t-[122px] rounded-b-2xl overflow-hidden border border-[#16221D]/10 bg-[#EFECE5] shadow-md shadow-[#16221D]/8">
                       <EditorialImage
                         src={WEDDING_IMAGES.coupleStudio}
-                        alt={`Potret studio ${COUPLE.brideFull} dan ${COUPLE.groomFull}`}
+                        alt={`Potret studio ${COUPLE.groomFull} dan ${COUPLE.brideFull}`}
                         className="w-full h-full object-cover object-top"
                       />
                     </div>
@@ -404,18 +404,18 @@ export default function App() {
               </div>
             </SectionStage3D>
 
-            {/* Bride & Groom Official Details */}
+            {/* Groom & Bride Official Details (Rizki & Mita) */}
             <div className="mt-10 space-y-7 text-center">
               <SectionStage3D>
                 <div className="p-6 rounded-2xl bg-white border border-[#16221D]/8 space-y-2 shadow-xs">
                   <p className="text-[11px] tracking-[0.18em] text-[#9C7C46] font-medium">
-                    Mempelai Wanita
+                    Mempelai Pria
                   </p>
                   <h3 className="font-editorial text-[32px] leading-tight text-[#16221D]">
-                    {COUPLE.brideFull}
+                    {COUPLE.groomFull}
                   </h3>
                   <p className="text-xs text-[#58615C] leading-relaxed max-w-[28ch] mx-auto">
-                    {COUPLE.brideParents}
+                    {COUPLE.groomParents}
                   </p>
                 </div>
               </SectionStage3D>
@@ -436,13 +436,13 @@ export default function App() {
               <SectionStage3D>
                 <div className="p-6 rounded-2xl bg-white border border-[#16221D]/8 space-y-2 shadow-xs">
                   <p className="text-[11px] tracking-[0.18em] text-[#9C7C46] font-medium">
-                    Mempelai Pria
+                    Mempelai Wanita
                   </p>
                   <h3 className="font-editorial text-[32px] leading-tight text-[#16221D]">
-                    {COUPLE.groomFull}
+                    {COUPLE.brideFull}
                   </h3>
                   <p className="text-xs text-[#58615C] leading-relaxed max-w-[28ch] mx-auto">
-                    {COUPLE.groomParents}
+                    {COUPLE.brideParents}
                   </p>
                 </div>
               </SectionStage3D>
@@ -493,40 +493,33 @@ export default function App() {
               </div>
             </SectionStage3D>
 
-            {/* Interactive Tap-to-Zoom 3D Tilt Photo Grid */}
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              {GALLERY_ITEMS.map((item, idx) => (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: 20, scale: 0.96 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                  className={item.aspect === 'landscape' ? 'col-span-2' : 'col-span-1'}
-                >
-                  <TiltCard3D maxTilt={6}>
-                    <motion.button
-                      type="button"
-                      whileTap={{ scale: 0.97 }}
-                      onClick={() => setLightboxItem(item)}
-                      aria-label={`Perbesar foto: ${item.caption}`}
-                      className={`group relative w-full overflow-hidden rounded-2xl border border-[#16221D]/10 bg-[#EAE6DD] cursor-pointer text-left block ${
-                        item.aspect === 'landscape' ? 'aspect-[4/3]' : 'aspect-[3/4]'
-                      }`}
-                    >
-                      <EditorialImage
-                        src={item.src}
-                        alt={item.alt}
-                        className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
-                      <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#0F1714]/78 via-[#0F1714]/22 to-transparent">
-                        <p className="text-[11px] text-[#FAF9F6]/90 leading-snug line-clamp-1">
-                          {item.caption}
-                        </p>
-                      </div>
-                    </motion.button>
-                  </TiltCard3D>
-                </motion.div>
+            {/* Single Featured Album Portrait (Foto Baju Merah) with 3D Tilt & Tap-to-Zoom */}
+            <div className="mt-7">
+              {GALLERY_ITEMS.map((item) => (
+                <SectionStage3D key={item.id} delay={0.05}>
+                  <div className="max-w-[330px] mx-auto">
+                    <TiltCard3D maxTilt={6}>
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => setLightboxItem(item)}
+                        aria-label={`Perbesar foto: ${item.caption}`}
+                        className="group relative w-full overflow-hidden rounded-2xl border border-[#16221D]/12 bg-[#16221D] shadow-md shadow-[#16221D]/10 cursor-pointer text-left block aspect-[2/3]"
+                      >
+                        <EditorialImage
+                          src={item.src}
+                          alt={item.alt}
+                          className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-103"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 px-4 py-3.5 bg-gradient-to-t from-[#0F1714]/82 via-[#0F1714]/28 to-transparent">
+                          <p className="text-xs text-[#FAF9F6]/92 leading-snug text-center">
+                            {item.caption}
+                          </p>
+                        </div>
+                      </motion.button>
+                    </TiltCard3D>
+                  </div>
+                </SectionStage3D>
               ))}
             </div>
 
@@ -590,17 +583,6 @@ export default function App() {
                 <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#F2F0EB] rounded-xl">
                   <button
                     type="button"
-                    onClick={() => setTurutTab('wanita')}
-                    className={`min-h-[40px] px-2.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                      turutTab === 'wanita'
-                        ? 'bg-[#16221D] text-[#FAF9F6] shadow-xs'
-                        : 'text-[#58615C] hover:text-[#16221D]'
-                    }`}
-                  >
-                    Pihak Wanita ({TURUT_MENGUNDANG.wanita.length})
-                  </button>
-                  <button
-                    type="button"
                     onClick={() => setTurutTab('pria')}
                     className={`min-h-[40px] px-2.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                       turutTab === 'pria'
@@ -610,12 +592,23 @@ export default function App() {
                   >
                     Pihak Pria ({TURUT_MENGUNDANG.pria.length})
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setTurutTab('wanita')}
+                    className={`min-h-[40px] px-2.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                      turutTab === 'wanita'
+                        ? 'bg-[#16221D] text-[#FAF9F6] shadow-xs'
+                        : 'text-[#58615C] hover:text-[#16221D]'
+                    }`}
+                  >
+                    Pihak Wanita ({TURUT_MENGUNDANG.wanita.length})
+                  </button>
                 </div>
 
                 <ol className="grid grid-cols-2 gap-x-4 gap-y-2 pt-1 text-xs text-[#1A211E]">
-                  {(turutTab === 'wanita'
-                    ? TURUT_MENGUNDANG.wanita
-                    : TURUT_MENGUNDANG.pria
+                  {(turutTab === 'pria'
+                    ? TURUT_MENGUNDANG.pria
+                    : TURUT_MENGUNDANG.wanita
                   ).map((name, idx) => (
                     <li key={name} className="flex items-baseline gap-1.5 leading-snug">
                       <span className="text-[11px] font-medium text-[#9C7C46] tabular-nums shrink-0">
@@ -642,9 +635,9 @@ export default function App() {
                     Kami yang berbahagia,
                   </p>
                   <p className="font-editorial text-4xl text-[#16221D]">
-                    {COUPLE.brideShort}{' '}
+                    {COUPLE.groomShort}{' '}
                     <span className="italic text-[#9C7C46]">&amp;</span>{' '}
-                    {COUPLE.groomShort}
+                    {COUPLE.brideShort}
                   </p>
                   <p className="text-[11px] text-[#58615C] tracking-widest tabular-nums">
                     {COUPLE.weddingDateCompact}

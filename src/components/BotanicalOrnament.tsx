@@ -60,7 +60,7 @@ export function MonogramCrest({ light = false }: { light?: boolean }) {
       viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className={`inline-flex items-center justify-center w-14 h-14 rounded-full border ${border} relative`}
-      aria-label={`Monogram ${COUPLE.brideShort} dan ${COUPLE.groomShort}`}
+      aria-label={`Monogram ${COUPLE.groomShort} dan ${COUPLE.brideShort}`}
     >
       <motion.span
         aria-hidden="true"
@@ -91,7 +91,7 @@ export function EditorialImage({
   src,
   alt,
   className = '',
-  fallbackTitle = `${COUPLE.brideShort} & ${COUPLE.groomShort}`,
+  fallbackTitle = `${COUPLE.groomShort} & ${COUPLE.brideShort}`,
   loading = 'lazy',
 }: EditorialImageProps) {
   const [failed, setFailed] = useState(false);
