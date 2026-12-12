@@ -50,16 +50,16 @@ export function downloadWeddingCalendarIcs(venueName?: string, venueAddress?: st
   const locationText =
     [venueName, venueAddress].filter(Boolean).join(', ') ||
     'Gedung Pancasila, Jl. Letjend S. Parman, Delta Pawan - Ketapang';
-  // 23 Jan 2027 09:00–20:00 WIB (UTC+7) -> 02:00Z–13:00Z
+  // 23 Jan 2027 08:00–20:00 WIB (UTC+7) -> 01:00Z–13:00Z
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
     'PRODID:-//RizkiMitaWedding//ID',
     'BEGIN:VEVENT',
-    'DTSTART:20270123T020000Z',
+    'DTSTART:20270123T010000Z',
     'DTEND:20270123T130000Z',
     `SUMMARY:Pernikahan ${COUPLE.groomShort} & ${COUPLE.brideShort}`,
-    `DESCRIPTION:Akad Nikah (09.00 WIB s/d Selesai) & Resepsi (16.00 s/d 20.00 WIB) ${COUPLE.groomFull} & ${COUPLE.brideFull}.`,
+    `DESCRIPTION:Akad Nikah (08.00 s/d 10.00 WIB) & Resepsi (16.00 s/d 20.00 WIB) ${COUPLE.groomFull} & ${COUPLE.brideFull}.`,
     `LOCATION:${locationText.replace(/,/g, '\\,')}`,
     'END:VEVENT',
     'END:VCALENDAR',
