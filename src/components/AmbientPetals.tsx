@@ -17,7 +17,7 @@ export function AmbientPetals({ tone = 'light' }: AmbientPetalsProps) {
   const prefersReducedMotion = useReducedMotion();
   if (prefersReducedMotion) return null;
 
-  const fill = tone === 'gold' ? '#C6A86E' : '#FAF9F6';
+  const fill = tone === 'gold' ? '#D4AF5A' : '#FAF8F3';
 
   return (
     <div
@@ -101,7 +101,7 @@ export function CelebrationBurst() {
           <svg width="10" height="14" viewBox="0 0 12 18" fill="none">
             <path
               d="M6 1C9.5 4.2 11 8.5 9.8 13.2C8.9 16 7.4 17 6 17C4.6 17 3.1 16 2.2 13.2C1 8.5 2.5 4.2 6 1Z"
-              fill={idx % 2 === 0 ? '#C6A86E' : '#FAF9F6'}
+              fill={idx % 2 === 0 ? '#D4AF5A' : '#FAF8F3'}
             />
           </svg>
         </motion.span>

@@ -11,8 +11,8 @@ interface CoverCurtainProps {
 }
 
 /**
- * Non-photo editorial emerald velvet & gold-foil botanical arch invitation cover.
- * All typography and the wax-seal monogram rest inside the quiet dark emerald arch.
+ * Non-photo editorial obsidian black velvet & gold-foil botanical arch invitation cover.
+ * All typography and the wax-seal monogram rest inside the quiet obsidian black arch.
  */
 export function CoverCurtain({ guestName, onOpen }: CoverCurtainProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -35,7 +35,7 @@ export function CoverCurtain({ guestName, onOpen }: CoverCurtainProps) {
         transition: { duration: 0.78, ease: [0.16, 1, 0.3, 1] },
       }}
       style={{ perspective: '1400px' }}
-      className="fixed inset-0 z-50 flex justify-center bg-[#0F1714]"
+      className="fixed inset-0 z-50 flex justify-center bg-[#080706]"
     >
       <motion.div
         exit={
@@ -49,9 +49,9 @@ export function CoverCurtain({ guestName, onOpen }: CoverCurtainProps) {
               }
         }
         style={{ transformOrigin: '50% 0%', transformStyle: 'preserve-3d' }}
-        className="relative w-full max-w-[430px] min-h-dvh h-full overflow-hidden flex flex-col justify-between bg-[#0E2419] will-change-transform"
+        className="relative w-full max-w-[430px] min-h-dvh h-full overflow-hidden flex flex-col justify-between bg-[#0B0A08] will-change-transform"
       >
-        {/* Bespoke Non-Photo Emerald Velvet & Gold-Foil Botanical Arch Cover */}
+        {/* Bespoke Non-Photo Obsidian Black Velvet & Gold-Foil Botanical Arch Cover */}
         <motion.div
           initial={{ scale: 1.04 }}
           animate={prefersReducedMotion ? { scale: 1 } : { scale: [1.03, 1, 1.02] }}
@@ -60,18 +60,18 @@ export function CoverCurtain({ guestName, onOpen }: CoverCurtainProps) {
         >
           <EditorialImage
             src={WEDDING_IMAGES.cover}
-            alt="Sampul undangan pernikahan botani beludru hijau zamrud dan emas"
+            alt="Sampul undangan pernikahan botani beludru hitam dan emas"
             loading="eager"
             className="w-full h-full object-cover object-center"
           />
-          {/* Subtle interior depth vignette keeping typography razor-sharp inside the emerald arch */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A1A12]/25 via-[#0A1A12]/20 to-[#0A1A12]/72" />
+          {/* Subtle interior depth vignette keeping typography razor-sharp inside the obsidian arch */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#080706]/25 via-[#080706]/15 to-[#080706]/72" />
         </motion.div>
 
-        {/* Subtle drifting jasmine petals */}
-        <AmbientPetals tone="light" />
+        {/* Subtle drifting golden petals */}
+        <AmbientPetals tone="gold" />
 
-        {/* Top Crest & Subtitle nestled inside the upper emerald arch */}
+        {/* Top Crest & Subtitle nestled inside the upper obsidian arch */}
         <motion.div
           initial={{ opacity: 0, y: -12 }}
           animate={
@@ -83,17 +83,17 @@ export function CoverCurtain({ guestName, onOpen }: CoverCurtainProps) {
           className="relative z-10 pt-[18dvh] px-10 flex flex-col items-center text-center"
         >
           <MonogramCrest light />
-          <p className="mt-4 text-xs tracking-[0.22em] text-[#E6CFA0] font-medium">
+          <p className="mt-4 text-xs tracking-[0.22em] text-[#E8CE8B] font-medium">
             The Wedding Of
           </p>
           <motion.h1
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="font-editorial text-[48px] leading-[1.04] mt-3 font-normal tracking-tight text-[#FAF9F6]"
+            className="font-editorial text-[48px] leading-[1.04] mt-3 font-normal tracking-tight text-[#FAF8F3]"
           >
             {COUPLE.groomShort}{' '}
-            <span className="italic text-[#C6A86E] font-normal">&amp;</span>{' '}
+            <span className="italic text-[#D4AF5A] font-normal">&amp;</span>{' '}
             {COUPLE.brideShort}
           </motion.h1>
 
@@ -101,7 +101,7 @@ export function CoverCurtain({ guestName, onOpen }: CoverCurtainProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.65, delay: 0.38 }}
-            className="mt-3 text-sm tracking-[0.18em] text-[#FAF9F6]/88 tabular-nums"
+            className="mt-3 text-sm tracking-[0.18em] text-[#FAF8F3]/88 tabular-nums"
           >
             {COUPLE.weddingDateCompact}
           </motion.p>
@@ -110,24 +110,24 @@ export function CoverCurtain({ guestName, onOpen }: CoverCurtainProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.65, delay: 0.44 }}
-            className="mt-1.5 text-xs text-[#C6A86E] tracking-wide"
+            className="mt-1.5 text-xs text-[#D4AF5A] tracking-wide"
           >
             {COUPLE.venueShort}
           </motion.p>
         </motion.div>
 
-        {/* Bottom Focal Anchor inside lower emerald arch: Guest Salutation + Open CTA */}
+        {/* Bottom Focal Anchor inside lower obsidian arch: Guest Salutation + Gold CTA */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={unlocking ? { opacity: 0, y: 32 } : { opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 px-11 pb-12 pt-6 text-center text-[#FAF9F6]"
+          className="relative z-10 px-11 pb-12 pt-6 text-center text-[#FAF8F3]"
         >
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 0.65, delay: 0.48, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-5 h-px w-16 bg-[#C6A86E]/55 mx-auto"
+            className="mb-5 h-px w-16 bg-[#D4AF5A]/65 mx-auto"
           />
 
           <motion.div
@@ -136,8 +136,8 @@ export function CoverCurtain({ guestName, onOpen }: CoverCurtainProps) {
             transition={{ duration: 0.65, delay: 0.54 }}
             className="space-y-1 mb-6"
           >
-            <p className="text-xs text-[#FAF9F6]/75">Kepada Yth. Bapak/Ibu/Saudara/i</p>
-            <p className="font-editorial text-2xl text-[#FAF9F6] tracking-wide leading-snug">
+            <p className="text-xs text-[#FAF8F3]/75">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <p className="font-editorial text-2xl text-[#FAF8F3] tracking-wide leading-snug">
               {guestName}
             </p>
           </motion.div>
@@ -147,7 +147,7 @@ export function CoverCurtain({ guestName, onOpen }: CoverCurtainProps) {
             onClick={handleOpenClick}
             whileHover={{ y: -2, scale: 1.01 }}
             whileTap={{ scale: 0.96 }}
-            className="relative overflow-hidden w-full min-h-[50px] px-6 py-3.5 rounded-xl bg-[#FAF9F6] text-[#16221D] font-medium text-sm tracking-wide flex items-center justify-center gap-2.5 shadow-xl shadow-black/35 hover:bg-[#F2F0EB] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A86E]"
+            className="relative overflow-hidden w-full min-h-[50px] px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#E6C77A] via-[#D4AF5A] to-[#C29B44] text-[#0D0B08] font-semibold text-sm tracking-wide flex items-center justify-center gap-2.5 shadow-xl shadow-black/50 hover:brightness-105 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8CE8B]"
           >
             {!prefersReducedMotion && (
               <motion.span
@@ -155,10 +155,10 @@ export function CoverCurtain({ guestName, onOpen }: CoverCurtainProps) {
                 initial={{ x: '-140%' }}
                 animate={{ x: '240%' }}
                 transition={{ duration: 2.8, repeat: Infinity, repeatDelay: 2.2, ease: 'easeInOut' }}
-                className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#C6A86E]/30 to-transparent skew-x-[-20deg]"
+                className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent skew-x-[-20deg]"
               />
             )}
-            <MailOpen className="w-4 h-4 text-[#9C7C46] relative z-10" aria-hidden="true" />
+            <MailOpen className="w-4 h-4 text-[#12100D] relative z-10" aria-hidden="true" />
             <span className="whitespace-nowrap relative z-10">Buka Undangan</span>
           </motion.button>
         </motion.div>

@@ -3,8 +3,8 @@ import { motion } from 'motion/react';
 import { COUPLE } from '../data/weddingData';
 
 export function BotanicalDivider({ light = false }: { light?: boolean }) {
-  const stroke = light ? 'rgba(250, 249, 246, 0.55)' : 'rgba(156, 124, 70, 0.65)';
-  const line = light ? 'rgba(250, 249, 246, 0.18)' : 'rgba(22, 34, 29, 0.14)';
+  const stroke = light ? 'rgba(212, 175, 90, 0.78)' : 'rgba(163, 126, 50, 0.72)';
+  const line = light ? 'rgba(212, 175, 90, 0.28)' : 'rgba(18, 16, 13, 0.14)';
 
   return (
     <div className="flex items-center justify-center gap-3 my-6" aria-hidden="true">
@@ -50,8 +50,8 @@ export function BotanicalDivider({ light = false }: { light?: boolean }) {
 }
 
 export function MonogramCrest({ light = false }: { light?: boolean }) {
-  const border = light ? 'border-[#FAF9F6]/30 text-[#FAF9F6]' : 'border-[#9C7C46]/45 text-[#16221D]';
-  const accent = light ? 'text-[#C6A86E]' : 'text-[#9C7C46]';
+  const border = light ? 'border-[#D4AF5A]/55 text-[#FAF8F3]' : 'border-[#A37E32]/50 text-[#12100D]';
+  const accent = light ? 'text-[#D4AF5A]' : 'text-[#A37E32]';
 
   return (
     <motion.div
@@ -67,7 +67,7 @@ export function MonogramCrest({ light = false }: { light?: boolean }) {
         animate={{ rotate: 360 }}
         transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
         className={`absolute inset-1 rounded-full border border-dashed ${
-          light ? 'border-[#C6A86E]/35' : 'border-[#9C7C46]/30'
+          light ? 'border-[#D4AF5A]/45' : 'border-[#A37E32]/35'
         }`}
       />
       <span className="font-editorial text-xl tracking-wide leading-none relative z-10">
@@ -99,12 +99,12 @@ export function EditorialImage({
   if (failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#EFECE5] via-[#E5E0D6] to-[#D8D3C6] text-[#16221D]/70 p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#171410] via-[#12100D] to-[#080706] text-[#FAF8F3]/75 p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
-        <MonogramCrest />
-        <p className="font-editorial text-lg mt-3 text-[#16221D]">{fallbackTitle}</p>
+        <MonogramCrest light />
+        <p className="font-editorial text-lg mt-3 text-[#FAF8F3]">{fallbackTitle}</p>
       </div>
     );
   }

@@ -76,7 +76,7 @@ function createCurvedPetalGeometry(): THREE.BufferGeometry {
 
 /**
  * Assembles a refined, compact 9-part composite couture wedding ring sculpture
- * with balanced gold/platinum contrast readable on both dark pine and ivory cream.
+ * with balanced gold/platinum contrast readable on both obsidian black and ivory cream.
  */
 function buildCompositeWeddingRings(isSoftwareGl: boolean) {
   const root = new THREE.Group();
@@ -367,7 +367,7 @@ export function WeddingScene3D({
     pmremGenerator.dispose();
 
     // Balanced 3-Point Warm/Cool Studio Rig
-    const hemiLight = new THREE.HemisphereLight(0xf6f8ff, 0x26332c, 0.85);
+    const hemiLight = new THREE.HemisphereLight(0xfffaf0, 0x2a2318, 0.9);
     scene.add(hemiLight);
 
     const keyLight = new THREE.DirectionalLight(0xfff1d6, 2.1);

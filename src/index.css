@@ -3,14 +3,14 @@
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --color-alabaster: #FAF9F6;
-  --color-linen: #F2F0EB;
-  --color-pine: #16221D;
-  --color-pine-deep: #0F1714;
-  --color-ink: #1A211E;
-  --color-stone-ink: #58615C;
-  --color-brass: #9C7C46;
-  --color-brass-light: #C6A86E;
+  --color-alabaster: #FAF8F3;
+  --color-linen: #F2EDE2;
+  --color-obsidian: #12100D;
+  --color-obsidian-deep: #080706;
+  --color-ink: #1A1713;
+  --color-stone-ink: #635C50;
+  --color-gold: #A37E32;
+  --color-gold-light: #D4AF5A;
 }
 
 @layer base {
@@ -40,7 +40,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(22, 34, 29, 0.18);
+  background: rgba(163, 126, 50, 0.28);
   border-radius: 9999px;
 }
 

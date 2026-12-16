@@ -37,7 +37,7 @@ export const WEDDING_CONFIG = {
 
   /**
    * 3. ASET GAMBAR & COVER UNDANGAN (Rizki & Mita — Teroptimasi WebP)
-   * - cover: Cover editorial non-foto (beludru hijau zamrud & motif melati emas)
+   * - cover: Cover editorial non-foto (beludru hitam obsidian & motif melati emas)
    * - redStudio: Satu-satunya foto album (baju merah Damkar & batik PGRI)
    * Otomatis menyesuaikan path root `/` maupun subpath GitHub Pages `/<nama-repo>/`.
    */

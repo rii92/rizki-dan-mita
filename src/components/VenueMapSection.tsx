@@ -37,19 +37,19 @@ export function VenueMapSection() {
   };
 
   return (
-    <section id="acara" className="px-6 py-14 bg-[#FAF9F6] scroll-mt-4">
+    <section id="acara" className="px-6 py-14 bg-[#FAF8F3] scroll-mt-4">
       <div className="text-center">
-        <p className="text-xs tracking-[0.18em] text-[#9C7C46] font-medium">
+        <p className="text-xs tracking-[0.18em] text-[#A37E32] font-medium">
           Rangkaian Acara
         </p>
-        <h2 className="font-editorial text-4xl text-[#16221D] mt-2 leading-tight">
+        <h2 className="font-editorial text-4xl text-[#12100D] mt-2 leading-tight">
           Waktu &amp; Lokasi
         </h2>
         <BotanicalDivider />
       </div>
 
       {/* Interactive Event Switcher (Segmented Control) */}
-      <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#F2F0EB] rounded-xl mb-6">
+      <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#F2EDE2] rounded-xl mb-6">
         {WEDDING_EVENTS.map((ev) => {
           const isActive = ev.id === selectedEventId;
           return (
@@ -59,8 +59,8 @@ export function VenueMapSection() {
               onClick={() => setSelectedEventId(ev.id)}
               className={`min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
                 isActive
-                  ? 'bg-[#16221D] text-[#FAF9F6] shadow-xs'
-                  : 'text-[#58615C] hover:text-[#16221D]'
+                  ? 'bg-[#12100D] text-[#FAF8F3] shadow-xs border border-[#D4AF5A]/30'
+                  : 'text-[#635C50] hover:text-[#12100D]'
               }`}
             >
               {ev.title}
@@ -77,14 +77,14 @@ export function VenueMapSection() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="p-5 rounded-2xl bg-white border border-[#16221D]/10 space-y-4 shadow-xs"
+            className="p-5 rounded-2xl bg-white border border-[#12100D]/10 space-y-4 shadow-xs"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 className="font-editorial text-2xl text-[#16221D]">
+                <h3 className="font-editorial text-2xl text-[#12100D]">
                   {activeEvent.title}
                 </h3>
-                <p className="text-xs text-[#58615C] mt-0.5">{activeEvent.roomNote}</p>
+                <p className="text-xs text-[#635C50] mt-0.5">{activeEvent.roomNote}</p>
               </div>
               <button
                 type="button"
@@ -95,26 +95,26 @@ export function VenueMapSection() {
                   )
                 }
                 aria-label="Simpan jadwal ke kalender"
-                className="min-h-[44px] px-3 py-2 rounded-xl bg-[#F2F0EB] text-[#16221D] text-xs font-medium flex items-center gap-1.5 hover:bg-[#E7E3DA] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                className="min-h-[44px] px-3 py-2 rounded-xl bg-[#F2EDE2] text-[#12100D] text-xs font-medium flex items-center gap-1.5 hover:bg-[#E8E1D2] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
               >
-                <CalendarPlus className="w-3.5 h-3.5 text-[#9C7C46]" />
+                <CalendarPlus className="w-3.5 h-3.5 text-[#A37E32]" />
                 <span>Kalender</span>
               </button>
             </div>
 
-            <div className="h-px bg-[#16221D]/8" />
+            <div className="h-px bg-[#12100D]/8" />
 
-            <div className="space-y-2.5 text-sm text-[#1A211E]">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#58615C]">
-                <Clock className="w-4 h-4 text-[#9C7C46] shrink-0" />
-                <span className="text-[#16221D] font-medium">{activeEvent.dateLabel}</span>
+            <div className="space-y-2.5 text-sm text-[#1A1713]">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#635C50]">
+                <Clock className="w-4 h-4 text-[#A37E32] shrink-0" />
+                <span className="text-[#12100D] font-medium">{activeEvent.dateLabel}</span>
                 <span aria-hidden="true">·</span>
                 <span className="tabular-nums">{activeEvent.timeLabel}</span>
               </div>
-              <div className="flex items-start gap-2.5 text-xs text-[#58615C] leading-relaxed">
-                <MapPin className="w-4 h-4 text-[#9C7C46] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2.5 text-xs text-[#635C50] leading-relaxed">
+                <MapPin className="w-4 h-4 text-[#A37E32] shrink-0 mt-0.5" />
                 <span>
-                  <span className="text-[#16221D] font-medium">{activeEvent.venueName}</span>
+                  <span className="text-[#12100D] font-medium">{activeEvent.venueName}</span>
                   {' — '}
                   {activeEvent.venueAddress}
                 </span>
@@ -127,19 +127,19 @@ export function VenueMapSection() {
       {/* Google Maps Standard Embed (No API Key Required) */}
       <div id="lokasi" className="scroll-mt-8 space-y-4">
         <div className="space-y-1">
-          <p className="text-xs text-[#9C7C46] font-medium tracking-[0.14em]">
+          <p className="text-xs text-[#A37E32] font-medium tracking-[0.14em]">
             Peta Lokasi Acara
           </p>
-          <h3 className="font-editorial text-3xl text-[#16221D]">
+          <h3 className="font-editorial text-3xl text-[#12100D]">
             {WEDDING_MAP.venueName}
           </h3>
-          <p className="text-xs text-[#58615C] leading-relaxed">
+          <p className="text-xs text-[#635C50] leading-relaxed">
             {WEDDING_MAP.venueAddress}
           </p>
         </div>
 
         <SectionStage3D delay={0.05}>
-          <div className="relative h-[320px] w-full rounded-2xl overflow-hidden border border-[#16221D]/12 bg-[#EAE6DD] shadow-xs">
+          <div className="relative h-[320px] w-full rounded-2xl overflow-hidden border border-[#A37E32]/28 bg-[#EAE3D5] shadow-xs">
             <iframe
               title={`Peta Lokasi ${WEDDING_MAP.venueName}`}
               src={WEDDING_MAP.embedUrl}
@@ -157,9 +157,9 @@ export function VenueMapSection() {
             href={WEDDING_MAP.directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[46px] px-4 py-3 rounded-xl bg-[#16221D] text-[#FAF9F6] text-xs font-medium flex items-center justify-center gap-2 hover:bg-[#22332C] transition-colors whitespace-nowrap"
+            className="min-h-[46px] px-4 py-3 rounded-xl bg-[#12100D] border border-[#D4AF5A]/30 text-[#FAF8F3] text-xs font-medium flex items-center justify-center gap-2 hover:bg-[#211D16] transition-colors whitespace-nowrap"
           >
-            <Navigation className="w-3.5 h-3.5 text-[#C6A86E]" />
+            <Navigation className="w-3.5 h-3.5 text-[#D4AF5A]" />
             <span>Petunjuk Arah</span>
             <ExternalLink className="w-3 h-3 opacity-70" />
           </a>
@@ -167,16 +167,16 @@ export function VenueMapSection() {
           <button
             type="button"
             onClick={handleCopyAddress}
-            className="min-h-[46px] px-4 py-3 rounded-xl border border-[#16221D]/15 bg-white text-[#16221D] text-xs font-medium flex items-center justify-center gap-2 hover:bg-[#F2F0EB] transition-colors cursor-pointer whitespace-nowrap"
+            className="min-h-[46px] px-4 py-3 rounded-xl border border-[#12100D]/15 bg-white text-[#12100D] text-xs font-medium flex items-center justify-center gap-2 hover:bg-[#F2EDE2] transition-colors cursor-pointer whitespace-nowrap"
           >
             {copiedAddress ? (
               <>
-                <Check className="w-3.5 h-3.5 text-[#9C7C46]" />
+                <Check className="w-3.5 h-3.5 text-[#A37E32]" />
                 <span>Alamat Tersalin</span>
               </>
             ) : (
               <>
-                <Copy className="w-3.5 h-3.5 text-[#9C7C46]" />
+                <Copy className="w-3.5 h-3.5 text-[#A37E32]" />
                 <span>Salin Alamat</span>
               </>
             )}

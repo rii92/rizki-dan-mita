@@ -77,7 +77,7 @@ export function TiltCard3D({
             }}
             className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"
           >
-            <div className="w-1/3 h-full bg-gradient-to-r from-transparent via-[#C6A86E]/18 to-transparent skew-x-[-18deg]" />
+            <div className="w-1/3 h-full bg-gradient-to-r from-transparent via-[#D4AF5A]/22 to-transparent skew-x-[-18deg]" />
           </motion.div>
         )}
       </motion.div>
@@ -131,7 +131,7 @@ export function SectionStage3D({
  */
 export function SectionSilkConnector({ light = false }: { light?: boolean }) {
   const prefersReducedMotion = useReducedMotion();
-  const lineClass = light ? 'from-[#C6A86E]/10 via-[#C6A86E]/65 to-[#C6A86E]/10' : 'from-[#9C7C46]/10 via-[#9C7C46]/60 to-[#9C7C46]/10';
+  const lineClass = light ? 'from-[#D4AF5A]/15 via-[#D4AF5A]/75 to-[#D4AF5A]/15' : 'from-[#A37E32]/12 via-[#A37E32]/65 to-[#A37E32]/12';
 
   return (
     <div
@@ -149,7 +149,7 @@ export function SectionSilkConnector({ light = false }: { light?: boolean }) {
       <motion.span
         animate={prefersReducedMotion ? undefined : { y: [-28, 28], opacity: [0, 1, 0] }}
         transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute w-1.5 h-1.5 rounded-full bg-[#C6A86E]"
+        className="absolute w-1.5 h-1.5 rounded-full bg-[#D4AF5A]"
       />
     </div>
   );
